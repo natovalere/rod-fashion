@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": { "api/render.js": { "includeFiles": "rod-server/**" } },
+  "routes": [
+    { "src": "/collections/?$", "status": 308, "headers": { "Location": "/#collections" } },
+    { "src": "/(journal|admin|collections/[a-z0-9-]+|journal/[a-z0-9-]+)/$", "status": 308, "headers": { "Location": "/$1" } },
+    { "src": "/api(?:/.*)?$", "status": 404, "headers": { "X-Robots-Tag": "noindex" } },
+    { "src": "(/|/journal|/admin|/sitemap\\.xml|/robots\\.txt|/collections/[^/]+|/journal/[^/]+|/media/[^/]+)$", "dest": "/api/render", "transforms": [{ "type": "request.headers", "op": "set", "target": { "key": "x-rod-route" }, "args": "$1" }] },
+    { "handle": "filesystem" },
+    { "src": "(/.*)$", "dest": "/api/render", "transforms": [{ "type": "request.headers", "op": "set", "target": { "key": "x-rod-route" }, "args": "$1" }] }
+  ]
+}

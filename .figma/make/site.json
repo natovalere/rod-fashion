@@ -1,0 +1,12 @@
+{
+  "title": "ROD Fashion | Couture sur mesure à Lomé",
+  "language": "fr",
+  "icons": { "icon": "/images/logo-header.png" },
+  "robots": {
+    "index": true
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
